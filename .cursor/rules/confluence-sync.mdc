@@ -1,0 +1,42 @@
+---
+description: Confluence sync policy — pull on request, push only when explicitly asked
+globs: docs/**,scripts/confluence/**
+alwaysApply: true
+---
+
+# Confluence sync
+
+## Policy
+
+1. **Local `docs/`** is git source of truth after first pull.
+2. **Pull** (Confluence → local): on user request or after Confluence edits.
+3. **Push** (local → Confluence): **only when user explicitly asks** — never automatic.
+
+## Before sync
+
+- Check `docs/confluence-map.json` for page IDs and local paths.
+- Never commit or sync `.env` (API tokens).
+
+## Pull
+
+```bash
+python3 scripts/confluence/pull_from_confluence.py
+```
+
+Or via MCP: ask agent to pull all pages from the map.
+
+## Push
+
+Only after explicit user message like *"Push docs/getting-started.md to Confluence"*.
+
+```bash
+python3 scripts/confluence/push_to_confluence.py docs/getting-started.md
+```
+
+Use `--dry-run` first if unsure.
+
+## Do NOT
+
+- Auto-push on file save
+- Add unmapped pages to sync without user approval
+- Put secrets in Confluence pages

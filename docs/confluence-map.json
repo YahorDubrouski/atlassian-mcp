@@ -1,0 +1,16 @@
+{
+  "base_url": "https://devopsprod.atlassian.net/wiki",
+  "space_key": "PH",
+  "pages": [
+    {
+      "page_id": "393217",
+      "title": "Getting Started — Confluence ↔ Local sync",
+      "local_path": "docs/getting-started.md"
+    },
+    {
+      "page_id": "524290",
+      "title": "Sample page (local only)",
+      "local_path": "docs/sample-page.md"
+    }
+  ]
+}
